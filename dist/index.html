@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Перейти к содержанию</a>
@@ -36,7 +36,13 @@
   <div class="section-heading"><div><p class="eyebrow" data-t="menuEye">НАША КУХНЯ</p><h2><span data-t="menuTitle1">Сначала —</span><br><em data-t="menuTitle2">предвкушение.</em></h2></div><div class="section-intro"><p data-t="menuDesc">От первого кусочка хачапури до последнего глотка чая. Откройте для себя вкусы Кавказа.</p><button class="text-link dark-link" id="full-menu"><span data-t="fullMenu">Всё меню</span></button></div></div>
   <div class="menu-tabs" role="tablist" aria-label="Категории меню"><button role="tab" aria-selected="true" data-category="shashlik" data-t="grill">На углях</button><button role="tab" aria-selected="false" data-category="starters" data-t="starters">Закуски</button><button role="tab" aria-selected="false" data-category="salads" data-t="salads">Салаты</button><button role="tab" aria-selected="false" data-category="dough" data-t="dough">Из печи</button><button role="tab" aria-selected="false" data-category="desserts" data-t="desserts">Десерты</button><button role="tab" aria-selected="false" data-category="soft-drinks" data-t="drinks">Напитки</button></div>
   <div id="featured-menu" class="food-grid" role="tabpanel" aria-live="polite"></div>
-  <div class="menu-bottom"><p data-t="allergy">Если у вас есть аллергия, пожалуйста, сообщите официанту.</p><button class="text-link dark-link" id="category-more"><span data-t="moreDishes">Все блюда раздела</span></button></div>
+  <div class="menu-bottom">
+   <p data-t="allergy">Если у вас есть аллергия, пожалуйста, сообщите официанту.</p>
+   <div class="menu-more">
+    <button class="button" id="category-more" aria-haspopup="dialog" aria-controls="menu-dialog"><span data-t="moreDishes">Посмотреть все блюда раздела</span><span class="menu-count" id="category-count" aria-hidden="true"></span></button>
+    <small data-t="moreDishesHint">Полный список блюд и цен в этом разделе</small>
+   </div>
+  </div>
  </section>
  <section id="place" class="place-section">
   <div class="place-photo"><img src="assets/interior.webp" width="1280" height="1706" alt="Настоящий интерьер Osman Grill: мягкие кресла, зелень и тёплый свет" loading="lazy"><span class="photo-caption" data-t="interiorCaption">OSMAN GRILL / ОСНОВНОЙ ЗАЛ</span><button class="photo-expand" id="expand-photo" aria-label="Посмотреть фотографию целиком" data-t="viewPhoto">Смотреть фото</button></div>

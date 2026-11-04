@@ -28,6 +28,14 @@
 .map{background:#e9eee4}
 .map iframe{filter:none;opacity:1}
 
+.menu-more{flex-shrink:0;text-align:center}
+.menu-more #category-more{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:17px 22px;min-height:58px;background:#34402b;color:#f8f5eb;font-size:14px;font-weight:600;line-height:1.5;border:1px solid #34402b}
+.menu-more #category-more:hover{background:#49583b;border-color:#49583b}
+.menu-more #category-more .menu-count{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;background:#ffffff20;border-radius:50%;font-size:12px;font-weight:700;line-height:1;flex-shrink:0}
+.menu-more small{display:block;margin-top:9px;font-size:12px;line-height:1.5;color:#666f58}
+.contact-section .phone{font-family:Manrope,Arial,sans-serif;font-size:clamp(26px,2.3vw,34px);font-weight:600;font-style:normal;letter-spacing:.02em;line-height:1.4;font-variant-numeric:lining-nums tabular-nums}
+@media(max-width:760px){.menu-more{width:100%;margin-top:4px}.menu-more #category-more{width:100%;font-size:13px;padding:16px 18px}.menu-more small{font-size:11px}.contact-section .phone{font-size:28px;letter-spacing:.01em}}
+
 /* A shared table: the food fills the banner, with the invitation alongside. */
 .invitation{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px;padding:38px 7.5% 38px 2%;background:radial-gradient(ellipse at 28% 50%,#4f5d3b 0%,#343e2c 43%,#293225 100%);color:#f6f1e4}
 .invitation-food{position:relative;height:390px;min-width:0}
