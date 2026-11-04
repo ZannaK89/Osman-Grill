@@ -1,0 +1,6 @@
+original*.html
+images.json
+node_modules/
+.sites-runtime/
+.sites-checkout*/
+*-screenshot.png

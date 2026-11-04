@@ -1,0 +1,63 @@
+import { chromium } from '../.tools/playwright/package/index.mjs';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+for(const lang of ['ru','en','et']) {
+ const menu=JSON.parse(fs.readFileSync(`dist/menu-${lang}.json`));
+ assert.equal(menu.length,30);assert.equal(menu.flatMap(c=>c.items).length,220);
+ for(const c of menu)for(const item of c.items){assert.ok(item.name);assert.ok(item.price);if(item.image){const p=`dist/assets/${item.image.split('/').pop()}`;assert.ok(fs.existsSync(p),p);assert.equal(fs.readFileSync(p).subarray(0,4).toString(),'RIFF',p);}}
+}
+const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+await page.locator('.dish-card').first().waitFor();
+await page.evaluate(async()=>{for(const img of document.images)img.loading='eager';await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
+await page.screenshot({path:'desktop-screenshot.png',fullPage:true});
+assert.equal(await page.locator('.dish-card').count(),4);
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Desktop horizontal overflow');
+await page.locator('#full-menu').click();
+assert.equal(await page.locator('#menu-dialog').evaluate(d=>d.open),true);
+assert.equal(await page.locator('.catalog-item').count(),220);
+await page.locator('#menu-search').fill('хачапури');
+assert.equal(await page.locator('.catalog-item').count(),2);
+await page.locator('.catalog-item').first().click();
+assert.equal(await page.locator('#dish-dialog').evaluate(d=>d.open),true);
+await page.keyboard.press('Escape');
+assert.equal(await page.locator('#dish-dialog').evaluate(d=>d.open),false);
+assert.equal(await page.locator('#menu-dialog').evaluate(d=>d.open),true);
+await page.keyboard.press('Escape');
+await page.locator('[data-lang="en"]').click();
+await page.waitForFunction(()=>document.querySelector('.dish-card h3')?.textContent==='Lamb shashlik');
+assert.equal(await page.locator('html').getAttribute('lang'),'en');
+await page.locator('[data-lang="et"]').click();
+await page.waitForFunction(()=>document.querySelector('.dish-card h3')?.textContent==='Talleliha šašalõkk');
+await page.locator('[data-lang="ru"]').click();
+await page.waitForFunction(()=>document.querySelector('.dish-card h3')?.textContent==='Шашлык из ягненка');
+await page.locator('[data-category="dough"]').click();
+assert.match(await page.locator('.dish-card').first().innerText(),/Аджарский хачапури/);
+await page.locator('#category-more').click();
+assert.equal(await page.locator('.catalog-item').count(),9);
+await page.locator('#menu-search').fill('xyz-no-dish');
+assert.equal(await page.locator('.no-results').count(),1);
+await page.keyboard.press('Escape');
+await page.locator('#expand-photo').click();
+assert.equal(await page.locator('#photo-dialog').evaluate(d=>d.open),true);
+await page.keyboard.press('Escape');
+for(const width of [390,768,1024]){
+ await page.setViewportSize({width,height:844});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`Overflow at ${width}px`);
+}
+await page.setViewportSize({width:390,height:844});
+await page.locator('[data-category="shashlik"]').click();
+await page.evaluate(()=>scrollTo(0,0));
+await page.screenshot({path:'mobile-screenshot.png',fullPage:true});
+await page.locator('.nav-toggle').click();assert.equal(await page.locator('.mobile-nav').isVisible(),true);
+await page.locator('.mobile-nav a[href="#contact"]').click();assert.equal(await page.locator('.mobile-nav').isVisible(),false);
+await page.locator('#full-menu').click();
+await page.locator('#menu-select').selectOption('shashlik-platter');
+assert.equal(await page.locator('.catalog-item').count(),4);
+await page.keyboard.press('Escape');
+assert.equal(await page.locator('.hero-cta a[href="tel:+37258589495"]').count(),1);
+assert.deepEqual(errors,[]);
+console.log('PASS: 3 languages, 220 menu items per language, all assets, tabs, search, filters, nested dialogs, Escape, photo viewer, mobile navigation, phone link and responsive widths.');
+await browser.close();
