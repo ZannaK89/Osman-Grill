@@ -31,7 +31,9 @@ async function setLanguage(next, updateUrl=false) {
  $('.hero-food>img').alt=t('platter');
  $('.place-photo>img').alt=t('interiorCaption');
  $('#photo-dialog>img').alt=t('interiorCaption');
- $('.invitation-food>img').alt=lang==='ru'?'Аджарский хачапури Osman Grill':lang==='et'?'Osman Grilli Adžaaria hatšapuri':'Osman Grill Adjarian khachapuri';
+ $('.invitation-bread').alt=lang==='ru'?'Аджарский хачапури Osman Grill':lang==='et'?'Osman Grilli Adžaaria hatšapuri':'Osman Grill Adjarian khachapuri';
+ $('.invitation-platter').alt=lang==='ru'?'Ассорти шашлыков Osman Grill на троих':lang==='et'?'Osman Grilli šašlõki assortii kolmele':'Osman Grill mixed grill platter for three';
+ $('.invitation-salad').alt=lang==='ru'?'Овощной салат Osman Grill':lang==='et'?'Osman Grilli köögiviljasalat':'Osman Grill vegetable salad';
  try { localStorage.setItem('osman-language',lang); } catch {}
  if(updateUrl){const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState({},'',url);}
  updateHours();
