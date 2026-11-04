@@ -1,0 +1,4 @@
+# The repository already contains the finished static site.
+[build]
+  command = ""
+  publish = "dist"

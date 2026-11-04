@@ -3,4 +3,5 @@ images.json
 node_modules/
 .sites-runtime/
 .sites-checkout*/
+.netlify/
 *-screenshot.png
